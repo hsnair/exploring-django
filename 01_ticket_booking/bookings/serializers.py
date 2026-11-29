@@ -43,3 +43,8 @@ class BookingSerializer(serializers.ModelSerializer):
             "created_at",
         ]
         read_only_fields = ["id", "event_title", "total_price", "created_at"]
+    
+    def check_duplicate(self, data):
+        if Booking.objects.filter(customer_name=data["customer_name"], customer_email=data["customer_email"]).exists():
+            raise serializers.ValidationError("Duplicate item.")
+        return data
